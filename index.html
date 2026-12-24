@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کلمه‌سازی برای بازی آمیرزا</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+    <script>
+        // اعمال تم قبل از رندر تا پرش رنگ نداشته باشیم
+        try {
+            var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="css/font-awesome.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+    <aside class="panel">
+        <div class="brand">
+            <button type="button" class="theme-toggle" id="theme-toggle" title="تغییر تم"><i class="fa fa-moon-o"></i></button>
+            <img src="amirza.jpg" alt="آمیرزا">
+            <h1>کلمه‌سازی آمیرزا</h1>
+            <p>ساخت سریع ترکیب‌های حروف</p>
+        </div>
+
+        <div class="field">
+            <label for="length">تعداد حروف هر کلمه</label>
+            <input type="number" id="length" class="ltr_input" min="1" value="5">
+        </div>
+
+        <div class="row2 counters">
+            <div class="counter"><span>تعداد نتایج</span><b id="total-count">0</b></div>
+            <div class="counter ok"><span>تعداد ذخیره‌ها</span><b id="saved-count">0</b></div>
+        </div>
+
+        <div class="field">
+            <label for="string">حروف مورد نظر</label>
+            <input type="text" id="string" placeholder="مثلاً: سلامدنیا" autocomplete="off" autofocus>
+        </div>
+
+        <div class="field">
+            <label for="search">جستجو در نتایج (الگو: م##ا)</label>
+            <input type="text" id="search" placeholder="شروع کلمه یا الگو مثل م##ا" title="هر # یعنی یک حرف دلخواه" autocomplete="off">
+        </div>
+
+        <label class="switch">
+            <input type="checkbox" id="save-string" value="1" checked>
+            <span class="track"></span>
+            <span>حالت ذخیره کلمات صحیح</span>
+        </label>
+
+        <label class="switch">
+            <input type="checkbox" id="only-words" value="1" checked>
+            <span class="track"></span>
+            <span>فقط کلمات بامعنی</span>
+        </label>
+
+        <div class="tools">
+            <button type="button" class="tool" id="export-saved"><i class="fa fa-download"></i> خروجی JSON</button>
+            <button type="button" class="tool" id="import-saved"><i class="fa fa-upload"></i> ورودی JSON</button>
+            <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+
+        <button type="button" class="btn-go" id="show-result">نمایش نتایج</button>
+    </aside>
+
+    <main class="main" id="result">
+        <div class="empty">
+            <div>
+                <i class="fa fa-magic"></i>
+                <p>حروف را وارد کنید و روی «نمایش نتایج» بزنید.</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="fab-group" id="fab-group" hidden>
+    <button type="button" class="fab" id="page-up" title="صفحه قبل"><i class="fa fa-angle-up"></i></button>
+    <button type="button" class="fab" id="page-down" title="صفحه بعد"><i class="fa fa-angle-down"></i></button>
+    <button type="button" class="fab fab-top" id="to-top" title="بازگشت به بالا"><i class="fa fa-arrow-up"></i></button>
+</div>
+
+<script src="js/axios.min.js"></script>
+<script src="js/sweetalert2.all.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
